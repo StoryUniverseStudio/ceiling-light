@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "ceiling-light",
+  "title": "Ceiling light",
+  "description": "One adjustable fluorescent ceiling light for Blender, with a cover that wraps round the tubes.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/ceiling-light",
+  "tags": [
+    "ceiling",
+    "dorm",
+    "fluorescent",
+    "lamp",
+    "light",
+    "modern",
+    "office",
+    "school"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
