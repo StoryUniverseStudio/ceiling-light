@@ -54,7 +54,7 @@ Open `Ceiling light.blend`, select the **Ceiling light** empty and change its cu
 
 ## Where the design comes from
 
-It's a common kind in American schools, offices and halls. The tube length comes from data sheets by [GE](https://www.elliottelectric.com/Media/F32T8SP65EC0-GEL-1021-2-SpecificationSheet.pdf) and [TCP](https://www.tcpi.com/wp-content/uploads/2017/04/31032741-Spec-Sheet.pdf). The other sizes are estimates.
+It's a common kind in American schools, offices and halls. The tube length comes from data sheets by [GE](https://www.candelacorp.com/spec/?prod_num=F32T8%2FSPX41%2FECO) and [TCP](https://www.tcpi.com/wp-content/uploads/2017/04/31032741-Spec-Sheet.pdf). The other sizes are estimates.
 
 **For a scene in about 2005,** either T8 or T12 is right. [US limits on ballasts for full-power T12 tubes](https://lightingcontrolsassociation.org/fluorescent-magnetic-t12-ballast-rip/) were only starting then.
 
