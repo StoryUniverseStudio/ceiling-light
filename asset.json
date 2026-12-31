@@ -3,70 +3,117 @@
   "schema": 1,
   "name": "ceiling-light",
   "title": "Ceiling light",
-  "description": "One adjustable fluorescent ceiling light for Blender, with a cover that wraps round the tubes.",
-  "version": "1.1.0",
-  "type": "model",
+  "description": "An adjustable fluorescent ceiling light for Blender, with real tubes, sockets and a cover that comes off.",
+  "version": "2.0.0",
+  "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ceiling-light",
-  "tags": ["ceiling", "dorm", "fluorescent", "lamp", "light", "modern", "office", "school"],
+  "tags": ["ceiling", "dorm", "fluorescent", "lamp", "light", "modern", "office", "school", "tube", "workshop"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "presets": [
-    {"id": "light-1220", "name": "Light 1220", "offer": {"kind": "node_group", "name": "Ceiling light"}, "settings": {"Seed": 1}},
-    {
-      "id": "light-610",
-      "name": "Light 610",
-      "offer": {"kind": "node_group", "name": "Ceiling light"},
-      "settings": {"Seed": 2, "Length": 0.61}
-    },
-    {
-      "id": "light-1220-wide",
-      "name": "Light 1220 wide",
-      "offer": {"kind": "node_group", "name": "Ceiling light"},
-      "settings": {"Seed": 3, "Width": 0.4, "Depth": 0.095}
-    }
-  ],
+  "recipes": ["Ceiling light.json"],
   "interface": {
     "offers": [
       {
         "name": "Ceiling light",
-        "kind": "node_group",
+        "kind": "collection",
         "file": "Ceiling light.blend",
         "settings": [
-          {"name": "Length", "type": "number", "unit": "m", "default": 1.22, "min": 0.3, "max": 3.0, "description": "Along X"},
-          {"name": "Width", "type": "number", "unit": "m", "default": 0.27, "min": 0.08, "max": 0.8},
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 1.24,
+            "min": 0.4,
+            "max": 2.5,
+            "description": "1.24 fits 4 ft tubes, 0.63 fits 2 ft tubes"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.27, "min": 0.14, "max": 0.6},
           {
             "name": "Depth",
             "type": "number",
             "unit": "m",
             "default": 0.085,
-            "min": 0.03,
-            "max": 0.3,
+            "min": 0.085,
+            "max": 0.2,
             "description": "How far it hangs down"
           },
+          {"name": "Tubes", "type": "integer", "default": 2, "min": 1, "max": 4, "description": "A narrow light only takes as many as fit"},
           {
-            "name": "Ribs",
-            "type": "number",
-            "unit": "factor",
-            "default": 0.6,
-            "min": 0.0,
-            "max": 1.0,
-            "description": "Fine lines moulded in the cover"
+            "name": "Tube size",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["T8, 1 inch", "T12, 1.5 inches", "T5, 5/8 inch"],
+            "description": "0 T8, 1 inch, 1 T12, 1.5 inches, 2 T5, 5/8 inch"
           },
-          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
-          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {"name": "On", "type": "integer", "default": 1, "min": 0, "max": 1, "choices": ["Off", "On"], "description": "0 off, 1 on"},
           {
-            "name": "Detail",
-            "type": "choice",
-            "default": "Hero",
-            "choices": ["Hero", "Standard", "Background"],
-            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
-          }
-        ],
-        "slots": ["Body", "Cover", "Ends"],
-        "attributes": ["UVMap", "wear"]
-      },
-      {"name": "Ceiling light", "kind": "object", "file": "Ceiling light.blend"}
+            "name": "Light colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["Cool white", "Warm white", "Daylight"],
+            "description": "0 Cool white, 1 Warm white, 2 Daylight"
+          },
+          {
+            "name": "Worn tubes",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "Dark at the ends, and dimmer. 0 off, 1 on"
+          },
+          {
+            "name": "Cover on",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "Off also takes away the end caps. 0 off, 1 on"
+          },
+          {
+            "name": "Cover type",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "choices": ["Milky", "Clear and ribbed"],
+            "description": "0 Milky, 1 Clear and ribbed"
+          },
+          {"name": "Wear", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0},
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
     ]
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/ceiling-light-body": "1.0.0",
+      "StoryUniverseStudio/fluorescent-glass": "1.0.0",
+      "StoryUniverseStudio/fluorescent-tube": "1.0.0",
+      "StoryUniverseStudio/light-cover": "1.1.0",
+      "StoryUniverseStudio/metal-fastener": "1.1.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/tube-holder": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    },
+    "build": {
+      "StoryUniverseStudio/asset-format": "1.7.3",
+      "StoryUniverseStudio/ceiling-light-body": "1.0.0",
+      "StoryUniverseStudio/fluorescent-glass": "1.0.0",
+      "StoryUniverseStudio/fluorescent-tube": "1.0.0",
+      "StoryUniverseStudio/light-cover": "1.1.0",
+      "StoryUniverseStudio/metal-fastener": "1.1.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/tube-holder": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    }
   }
 }

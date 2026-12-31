@@ -1,6 +1,6 @@
 # Ceiling light: notes for AI agents
 
-One adjustable fluorescent ceiling light for Blender, with a cover that wraps round the tubes. `README.md` explains it to people.
+An assembly of separate objects that follow one control object. The pieces come from other repositories. `README.md` explains it to people.
 
 **Read the [shared guide](https://github.com/StoryUniverseStudio/asset-format/blob/main/AGENT_GUIDE.md) first.** It covers getting, linking, changing and releasing any of our assets. This file covers only what is special about this one.
 
@@ -8,35 +8,24 @@ One adjustable fluorescent ceiling light for Blender, with a cover that wraps ro
 
 | File | What it is |
 |---|---|
-| `Ceiling light.blend` | One adjustable object |
-| `asset.json` | The version. [Format](https://github.com/StoryUniverseStudio/asset-format) |
-
-## Use it from Python
-
-```python
-import bpy
-
-with bpy.data.libraries.load("Ceiling light.blend", link=False) as (src, dst):
-    dst.objects = ["Ceiling light"]
-light = dst.objects[0]
-bpy.context.scene.collection.objects.link(light)
-
-modifier = light.modifiers["Ceiling light"]
-ids = {s.name: s.identifier for s in modifier.node_group.interface.items_tree if s.item_type == "SOCKET" and s.in_out == "INPUT"}
-getattr(modifier.properties.inputs, ids["Length"]).value = 0.61
-light.update_tag()
-```
+| `Ceiling light.json` | The recipe: every setting, part and position. **This is the master** |
+| `Ceiling light.blend` | The adjustable assembly, built from the recipe. Don't edit it by hand |
+| `asset.json` | The version, its settings, and which other repositories it needs |
 
 ## What to rely on
 
-- **Origin:** the middle of the top, against the ceiling. It runs along X.
-- **Material slots:** `Body`, `Cover`, `Ends`. **UVs:** `UVMap`, in metres. **Attributes:** `wear` and `cavity`, on points, 0 to 1.
-- Units are metres.
+- **Origin:** the **Ceiling light** empty is in the middle of the top, against the ceiling. It runs along X.
+- **Pieces:** `Ceiling light, <part>`, such as `Ceiling light, cover`, `Ceiling light, tube 1` and `Ceiling light, left holder 1`.
+- **The light comes from the tubes.** The cover only passes it on, so it needs no lit material.
+- **Tubes** is a limit. A narrow light uses as many as fit: one for each 55 mm of width after the first 50 mm, or each 75 mm for T12.
 
 ## Known traps
 
-- **The tubes aren't modelled.** The cover itself glows, with a lit material.
+- **The covers let light rays straight through,** so that rooms render cleanly. Only what the camera sees is blurred.
+- **Version 1 was one object with a glowing cover.** Files that append that object need changing to use the collection.
+- **Ready-made versions aren't stored here.** Build them with `--make`, and don't commit them.
+- **Unused pieces are hidden, not deleted.** In `Ceiling light.blend`, drivers set `hide_render` and `hide_viewport`.
 
 ## Change it
 
-The script is `ceiling-light/make.py` in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). Change it there, make the Blender file again with its `build.py`, then follow the shared guide. Common sizes are `presets` in `asset.json`. Render it from below, lit and unlit, at all three detail levels.
+Edit `Ceiling light.json`, then follow the shared guide. Check the narrowest and widest sizes with all three kinds of tube for overlaps.

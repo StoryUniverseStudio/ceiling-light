@@ -1,0 +1,339 @@
+{
+  "recipe": 1,
+  "name": "Ceiling light",
+  "size": 0.15,
+  "controls": [
+    {"name": "Length", "as": "L", "default": 1.24, "min": 0.4, "max": 2.5, "unit": "m", "about": "1.24 fits 4 ft tubes, 0.63 fits 2 ft tubes"},
+    {"name": "Width", "as": "W", "default": 0.27, "min": 0.14, "max": 0.6, "unit": "m"},
+    {"name": "Depth", "as": "D", "default": 0.085, "min": 0.085, "max": 0.2, "unit": "m", "about": "How far it hangs down"},
+    {"name": "Tubes", "as": "N", "default": 2, "min": 1, "max": 4, "about": "A narrow light only takes as many as fit"},
+    {
+      "name": "Tube size",
+      "as": "S",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "T8, 1 inch"}, {"value": 1, "name": "T12, 1.5 inches"}, {"value": 2, "name": "T5, 5/8 inch"}]
+    },
+    {"name": "On", "as": "O", "default": 1, "min": 0, "max": 1, "on_off": true},
+    {
+      "name": "Light colour",
+      "as": "C",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "Cool white"}, {"value": 1, "name": "Warm white"}, {"value": 2, "name": "Daylight"}]
+    },
+    {"name": "Worn tubes", "as": "B", "default": 0, "min": 0, "max": 1, "on_off": true, "about": "Dark at the ends, and dimmer"},
+    {"name": "Cover on", "as": "V", "default": 1, "min": 0, "max": 1, "on_off": true, "about": "Off also takes away the end caps"},
+    {
+      "name": "Cover type",
+      "as": "E",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "choices": [{"value": 0, "name": "Milky"}, {"value": 1, "name": "Clear and ribbed"}]
+    },
+    {"name": "Wear", "as": "A", "default": 0.2, "min": 0, "max": 1, "unit": "share"}
+  ],
+  "worked_out": {
+    "R": "=0.0127 if S<0.5 else (0.01905 if S<1.5 else 0.008)",
+    "PS": "=0.00475 if S>1.5 else 0.0127",
+    "HH": "=R+(0.005 if abs(S-1)<0.5 else 0.008)",
+    "TL": "=L-0.0406",
+    "M": "=min(floor(N+0.5), max(1, floor((W-0.05)/(0.075 if abs(S-1)<0.5 else 0.055))))",
+    "G": "=(W-0.07)/M*(0.84 if abs(S-1)<0.5 else 1)",
+    "Z": "=-0.03-HH",
+    "X": "=TL/2"
+  },
+  "uses": {
+    "ceiling-light-body": "github:StoryUniverseStudio/ceiling-light-body",
+    "fluorescent-glass": "github:StoryUniverseStudio/fluorescent-glass",
+    "fluorescent-tube": "github:StoryUniverseStudio/fluorescent-tube",
+    "light-cover": "github:StoryUniverseStudio/light-cover",
+    "metal-fastener": "github:StoryUniverseStudio/metal-fastener",
+    "plastic": "github:StoryUniverseStudio/plastic",
+    "powder-coat": "github:StoryUniverseStudio/powder-coat",
+    "tube-holder": "github:StoryUniverseStudio/tube-holder",
+    "zinc-plated-steel": "github:StoryUniverseStudio/zinc-plated-steel"
+  },
+  "parts": {
+    "Ceiling light body": "ceiling-light-body/Ceiling light body",
+    "Fluorescent tube": "fluorescent-tube/Fluorescent tube",
+    "Tube holder": "tube-holder/Tube holder",
+    "Metal fastener": "metal-fastener/Metal fastener"
+  },
+  "materials": {
+    "White powder coat": "powder-coat/Powder coat",
+    "Beige powder coat": "powder-coat/Powder coat",
+    "White plastic": "plastic/Plastic",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel",
+    "Milky light diffuser": "light-cover/Light cover",
+    "Clear light diffuser": "light-cover/Light cover",
+    "Lit cool white tube": "fluorescent-glass/Fluorescent glass",
+    "Lit warm white tube": "fluorescent-glass/Fluorescent glass",
+    "Lit daylight tube": "fluorescent-glass/Fluorescent glass",
+    "Lit worn cool white tube": "fluorescent-glass/Fluorescent glass",
+    "Lit worn warm white tube": "fluorescent-glass/Fluorescent glass",
+    "Lit worn daylight tube": "fluorescent-glass/Fluorescent glass",
+    "Unlit tube": "fluorescent-glass/Fluorescent glass",
+    "Unlit worn tube": "fluorescent-glass/Fluorescent glass"
+  },
+  "pieces": [
+    {
+      "name": "tray",
+      "part": "Ceiling light body",
+      "settings": {"Length": "=L", "Width": "=W", "Depth": "=D", "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat", "Cover": {"choose": "=E", "from": ["Milky light diffuser", "Clear light diffuser"]}, "Ends": "White plastic"}
+    },
+    {
+      "name": "wiring cover",
+      "part": "Ceiling light body",
+      "settings": {"Part": "Wiring cover", "Length": "=L", "Width": "=W", "Depth": "=D", "Edge wear": "=A", "Seed": 2},
+      "materials": {"Metal": "White powder coat", "Cover": {"choose": "=E", "from": ["Milky light diffuser", "Clear light diffuser"]}, "Ends": "White plastic"}
+    },
+    {
+      "name": "end caps",
+      "part": "Ceiling light body",
+      "settings": {"Part": "Ends", "Length": "=L", "Width": "=W", "Depth": "=D", "Edge wear": "=A", "Seed": 3},
+      "materials": {"Metal": "White powder coat", "Cover": {"choose": "=E", "from": ["Milky light diffuser", "Clear light diffuser"]}, "Ends": "White plastic"},
+      "show": "=V"
+    },
+    {
+      "name": "cover",
+      "part": "Ceiling light body",
+      "settings": {"Part": "Cover", "Length": "=L", "Width": "=W", "Depth": "=D", "Edge wear": "=A", "Ribs": "=0.35+0.65*E", "Seed": 4},
+      "materials": {"Metal": "White powder coat", "Cover": {"choose": "=E", "from": ["Milky light diffuser", "Clear light diffuser"]}, "Ends": "White plastic"},
+      "show": "=V"
+    },
+    {
+      "name": "tube 1",
+      "at": [0, "=(1-(M+1)/2)*G", "=Z"],
+      "part": "Fluorescent tube",
+      "settings": {"Length": "=TL", "Diameter": "=2*R", "Pin spacing": "=PS", "Seed": 11, "Edge wear": "=A"},
+      "materials": {
+        "Glass": {
+          "choose": "=(3*B+C) if O>0.5 else (6+B)",
+          "from": [
+            "Lit cool white tube",
+            "Lit warm white tube",
+            "Lit daylight tube",
+            "Lit worn cool white tube",
+            "Lit worn warm white tube",
+            "Lit worn daylight tube",
+            "Unlit tube",
+            "Unlit worn tube"
+          ]
+        },
+        "Caps": "Zinc-plated steel",
+        "Insulator": "Beige powder coat",
+        "Pins": "Zinc-plated steel"
+      }
+    },
+    {
+      "name": "left holder 1",
+      "at": ["=-1*X", "=(1-(M+1)/2)*G", -0.03],
+      "x": [-1, 0, 0],
+      "y": [0, 1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 22, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"}
+    },
+    {
+      "name": "right holder 1",
+      "at": ["=1*X", "=(1-(M+1)/2)*G", -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 23, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"}
+    },
+    {
+      "name": "tube 2",
+      "at": [0, "=(2-(M+1)/2)*G", "=Z"],
+      "part": "Fluorescent tube",
+      "settings": {"Length": "=TL", "Diameter": "=2*R", "Pin spacing": "=PS", "Seed": 12, "Edge wear": "=A"},
+      "materials": {
+        "Glass": {
+          "choose": "=(3*B+C) if O>0.5 else (6+B)",
+          "from": [
+            "Lit cool white tube",
+            "Lit warm white tube",
+            "Lit daylight tube",
+            "Lit worn cool white tube",
+            "Lit worn warm white tube",
+            "Lit worn daylight tube",
+            "Unlit tube",
+            "Unlit worn tube"
+          ]
+        },
+        "Caps": "Zinc-plated steel",
+        "Insulator": "Beige powder coat",
+        "Pins": "Zinc-plated steel"
+      },
+      "show": "=1 if M>1.5 else 0"
+    },
+    {
+      "name": "left holder 2",
+      "at": ["=-1*X", "=(2-(M+1)/2)*G", -0.03],
+      "x": [-1, 0, 0],
+      "y": [0, 1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 24, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>1.5 else 0"
+    },
+    {
+      "name": "right holder 2",
+      "at": ["=1*X", "=(2-(M+1)/2)*G", -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 25, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>1.5 else 0"
+    },
+    {
+      "name": "tube 3",
+      "at": [0, "=(3-(M+1)/2)*G", "=Z"],
+      "part": "Fluorescent tube",
+      "settings": {"Length": "=TL", "Diameter": "=2*R", "Pin spacing": "=PS", "Seed": 13, "Edge wear": "=A"},
+      "materials": {
+        "Glass": {
+          "choose": "=(3*B+C) if O>0.5 else (6+B)",
+          "from": [
+            "Lit cool white tube",
+            "Lit warm white tube",
+            "Lit daylight tube",
+            "Lit worn cool white tube",
+            "Lit worn warm white tube",
+            "Lit worn daylight tube",
+            "Unlit tube",
+            "Unlit worn tube"
+          ]
+        },
+        "Caps": "Zinc-plated steel",
+        "Insulator": "Beige powder coat",
+        "Pins": "Zinc-plated steel"
+      },
+      "show": "=1 if M>2.5 else 0"
+    },
+    {
+      "name": "left holder 3",
+      "at": ["=-1*X", "=(3-(M+1)/2)*G", -0.03],
+      "x": [-1, 0, 0],
+      "y": [0, 1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 26, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>2.5 else 0"
+    },
+    {
+      "name": "right holder 3",
+      "at": ["=1*X", "=(3-(M+1)/2)*G", -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 27, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>2.5 else 0"
+    },
+    {
+      "name": "tube 4",
+      "at": [0, "=(4-(M+1)/2)*G", "=Z"],
+      "part": "Fluorescent tube",
+      "settings": {"Length": "=TL", "Diameter": "=2*R", "Pin spacing": "=PS", "Seed": 14, "Edge wear": "=A"},
+      "materials": {
+        "Glass": {
+          "choose": "=(3*B+C) if O>0.5 else (6+B)",
+          "from": [
+            "Lit cool white tube",
+            "Lit warm white tube",
+            "Lit daylight tube",
+            "Lit worn cool white tube",
+            "Lit worn warm white tube",
+            "Lit worn daylight tube",
+            "Unlit tube",
+            "Unlit worn tube"
+          ]
+        },
+        "Caps": "Zinc-plated steel",
+        "Insulator": "Beige powder coat",
+        "Pins": "Zinc-plated steel"
+      },
+      "show": "=1 if M>3.5 else 0"
+    },
+    {
+      "name": "left holder 4",
+      "at": ["=-1*X", "=(4-(M+1)/2)*G", -0.03],
+      "x": [-1, 0, 0],
+      "y": [0, 1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 28, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>3.5 else 0"
+    },
+    {
+      "name": "right holder 4",
+      "at": ["=1*X", "=(4-(M+1)/2)*G", -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Tube holder",
+      "settings": {"Height": "=HH", "Width": "=0.022 if S<1.5 else 0.016", "Pin spacing": "=PS", "Seed": 29, "Edge wear": "=A"},
+      "materials": {"Body": "White plastic", "Turning part": "White plastic", "Contacts": "Zinc-plated steel"},
+      "show": "=1 if M>3.5 else 0"
+    },
+    {
+      "name": "cover screw 1",
+      "at": ["=-1*L*0.3", 0, -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0085,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Seed": 31,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A"
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "cover screw 2",
+      "at": ["=1*L*0.3", 0, -0.03],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0085,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Seed": 32,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A"
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    }
+  ],
+  "ready_made": [
+    {"name": "Ceiling light"},
+    {"name": "Ceiling light small", "settings": {"Length": 0.63}},
+    {"name": "Ceiling light four tubes", "settings": {"Width": 0.4, "Depth": 0.095, "Tubes": 4, "Cover type": 1}},
+    {"name": "Ceiling light bare", "settings": {"Width": 0.2, "Tubes": 2, "Tube size": 1, "Cover on": 0, "Worn tubes": 1}}
+  ]
+}
