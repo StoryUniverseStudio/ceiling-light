@@ -1,25 +1,72 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "ceiling-light",
   "title": "Ceiling light",
   "description": "One adjustable fluorescent ceiling light for Blender, with a cover that wraps round the tubes.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ceiling-light",
-  "tags": [
-    "ceiling",
-    "dorm",
-    "fluorescent",
-    "lamp",
-    "light",
-    "modern",
-    "office",
-    "school"
-  ],
+  "tags": ["ceiling", "dorm", "fluorescent", "lamp", "light", "modern", "office", "school"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "light-1220", "name": "Light 1220", "offer": {"kind": "node_group", "name": "Ceiling light"}, "settings": {"Seed": 1}},
+    {
+      "id": "light-610",
+      "name": "Light 610",
+      "offer": {"kind": "node_group", "name": "Ceiling light"},
+      "settings": {"Seed": 2, "Length": 0.61}
+    },
+    {
+      "id": "light-1220-wide",
+      "name": "Light 1220 wide",
+      "offer": {"kind": "node_group", "name": "Ceiling light"},
+      "settings": {"Seed": 3, "Width": 0.4, "Depth": 0.095}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Ceiling light",
+        "kind": "node_group",
+        "file": "Ceiling light.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 1.22, "min": 0.3, "max": 3.0, "description": "Along X"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.27, "min": 0.08, "max": 0.8},
+          {
+            "name": "Depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.085,
+            "min": 0.03,
+            "max": 0.3,
+            "description": "How far it hangs down"
+          },
+          {
+            "name": "Ribs",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Fine lines moulded in the cover"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Body", "Cover", "Ends"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Ceiling light", "kind": "object", "file": "Ceiling light.blend"}
+    ]
   }
 }
