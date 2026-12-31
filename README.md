@@ -109,6 +109,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.1:** uses the newest parts, whose flat faces now look flat at Background. Hero and Standard are the same as before
 - **2.0.0:** now an assembly, with real tubes, sockets and a hollow body. It's a collection instead of one object, and 20 mm longer, to fit real tubes. The old **Ceiling light** object and its **Body**, **Cover** and **Ends** materials are gone
 - **1.1.0:** finished files were no longer stored here
 - **1.0.0:** first version

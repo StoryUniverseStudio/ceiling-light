@@ -4,7 +4,7 @@
   "name": "ceiling-light",
   "title": "Ceiling light",
   "description": "An adjustable fluorescent ceiling light for Blender, with real tubes, sockets and a cover that comes off.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ceiling-light",
@@ -93,26 +93,26 @@
   },
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/ceiling-light-body": "1.0.0",
+      "StoryUniverseStudio/ceiling-light-body": "1.0.1",
       "StoryUniverseStudio/fluorescent-glass": "1.0.0",
       "StoryUniverseStudio/fluorescent-tube": "1.0.0",
       "StoryUniverseStudio/light-cover": "1.1.0",
       "StoryUniverseStudio/metal-fastener": "1.1.0",
       "StoryUniverseStudio/plastic": "1.1.1",
       "StoryUniverseStudio/powder-coat": "1.1.1",
-      "StoryUniverseStudio/tube-holder": "1.0.0",
+      "StoryUniverseStudio/tube-holder": "1.0.1",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.7.3",
-      "StoryUniverseStudio/ceiling-light-body": "1.0.0",
+      "StoryUniverseStudio/asset-format": "1.8.0",
+      "StoryUniverseStudio/ceiling-light-body": "1.0.1",
       "StoryUniverseStudio/fluorescent-glass": "1.0.0",
       "StoryUniverseStudio/fluorescent-tube": "1.0.0",
       "StoryUniverseStudio/light-cover": "1.1.0",
       "StoryUniverseStudio/metal-fastener": "1.1.0",
       "StoryUniverseStudio/plastic": "1.1.1",
       "StoryUniverseStudio/powder-coat": "1.1.1",
-      "StoryUniverseStudio/tube-holder": "1.0.0",
+      "StoryUniverseStudio/tube-holder": "1.0.1",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
     }
   }
